@@ -883,14 +883,15 @@ addEventListener('hashchange', () => { if (!$('#modal').hidden) closeModal(); ro
 
 (async () => {
   $('#view').innerHTML = '<div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
-  if (sb) sb.auth.onAuthStateChange(async (ev) => {
+  // Ескерту: бұл callback ішінде Supabase шақыруларын күтуге (await) болмайды — supabase-js бұғатталып қалады.
+  if (sb) sb.auth.onAuthStateChange((ev) => setTimeout(async () => {
     if (ev === 'PASSWORD_RECOVERY') {
       openModal(`<h2>${t('setPw')}</h2><form class="form" id="npF"><label>${t('newPw')}<input class="input" name="pw" type="password" minlength="6" required autocomplete="new-password"></label><button class="btn" type="submit">${t('save')}</button></form>`, c => {
         $('#npF', c).onsubmit = async e => { e.preventDefault(); try { await api.setPassword(e.target.pw.value); closeModal(); toast(t('saved')) } catch (er) { fail(er) } };
       });
     }
-    if (ev === 'SIGNED_IN' && !S.user) { await loadMe(); await guardStart(); route() }
-  });
+    if (ev === 'SIGNED_IN' && !S.user) { try { await loadMe(); await guardStart() } catch (e) { console.warn(e) } route() }
+  }, 0));
   try { await loadMe(); await guardStart() } catch (e) { fail(e) }
   route();
 })();
