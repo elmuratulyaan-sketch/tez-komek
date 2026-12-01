@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Менің Отаным — Қазақстан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, playful, proud — a picture book for 7–9 year olds, read aloud in a school hall.
+IDEA: a living Kazakh landscape (sky, sun, mountains, steppe, yurt, eagle) that changes with the story.
+PICTURE: full-screen SVG scene + mascot snow leopard «Барысжан» who talks in speech bubbles.
+COLOUR and TYPE: flag sky-blue #00AFCA, sun gold #FEC50C, steppe greens, snow white; Nunito 900 rounded.
+LAYOUT: one idea per screen, huge words, big tap targets; team scoreboard on game slides.
+*/
+:root{--sky:#00AFCA;--sky2:#7fdcec;--gold:#FEC50C;--ink:#0d3b52;--green:#4caf50;--red:#ef5350}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Nunito,Montserrat,system-ui,sans-serif;color:var(--ink);background:#bfeaf3}
+button{font:inherit;cursor:pointer}
+/* ---------- Сахна ---------- */
+#scene{position:fixed;inset:0;transition:background 1.2s ease;background:linear-gradient(#58cde3,#bdf0f8 70%)}
+#scene[data-mood=night]{background:linear-gradient(#081a33,#163a5c 75%)}
+#scene[data-mood=flag]{background:linear-gradient(#00AFCA,#4fd0e4)}
+#scene[data-mood=spring]{background:linear-gradient(#6fd6ea,#e4fbff 75%)}
+#scene[data-mood=winter]{background:linear-gradient(#7fb6d6,#e8f4fa 75%)}
+.sun{position:absolute;right:7vw;top:7vh;width:min(22vh,22vw);aspect-ratio:1;transition:opacity 1s,transform 1.2s}
+.sun .rays{transform-origin:50% 50%;animation:spin 40s linear infinite}
+[data-mood=night] .sun{opacity:0;transform:translateY(20vh)}
+[data-mood=flag] .sun{right:calc(50% - min(14vh,14vw));top:4vh;width:min(28vh,28vw)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 1.5s}
+[data-mood=night] .stars{opacity:1}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.cloud{position:absolute;fill:#fff;opacity:.9;animation:drift linear infinite}
+[data-mood=night] .cloud{opacity:.15}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh}
+[data-mood=night] .land{filter:brightness(.35) saturate(.6)}
+[data-mood=winter] .land .grass{fill:#f2f8fb}[data-mood=winter] .land .grass2{fill:#dceaf2}
+.land path,.land rect{transition:fill 1.2s}
+.eagle{position:absolute;top:20vh;left:-12vw;width:9vw;max-width:120px;animation:soar 22s linear infinite;opacity:.85}
+[data-mood=night] .eagle{display:none}
+@keyframes soar{0%{transform:translate(0,0)}25%{transform:translate(35vw,-6vh)}50%{transform:translate(70vw,2vh)}75%{transform:translate(100vw,-4vh)}100%{transform:translate(125vw,0)}}
+.eagle .w{transform-origin:50% 60%;animation:flap 1.6s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleY(.6)}}
+/* ---------- Слайдтар ---------- */
+.deck{position:fixed;inset:0;z-index:2}
+.s{position:absolute;inset:0;padding:5vh 5vw 16vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .7s,transform .7s,visibility 0s .7s}
+.s[data-game]{padding-top:12vh}
+.s[data-game] h2{font-size:clamp(26px,3.6vw,54px)}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s,transform .7s}
+h1,h2{margin:0;font-weight:900;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,128px);color:#fff;text-shadow:0 4px 0 #0a8fb0,0 10px 24px rgba(0,60,90,.35)}
+h2{font-size:clamp(34px,5.4vw,84px);color:#fff;text-shadow:0 3px 0 #0a8fb0,0 8px 18px rgba(0,60,90,.3)}
+.dark h2,.dark h1{color:var(--ink);text-shadow:0 3px 0 #fff}
+.big{font-size:clamp(22px,2.8vw,42px);font-weight:800;margin:2.5vh 0 0;max-width:30ch;line-height:1.3;background:rgba(255,255,255,.88);padding:2vh 3vw;border-radius:28px;box-shadow:0 10px 30px rgba(0,60,90,.18)}
+.pop{opacity:0;transform:translateY(30px) scale(.9)}
+.s.on .pop{animation:pop .8s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.bounce{display:inline-block}
+.s.on .bounce{animation:bnc 1.2s ease-in-out infinite alternate}
+@keyframes bnc{to{transform:translateY(-10px) rotate(-2deg)}}
+.chips{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center;margin-top:3vh}
+.chip{background:#fff;border-radius:999px;padding:1.4vh 2.4vw;font-size:clamp(18px,2.2vw,34px);font-weight:900;color:var(--ink);box-shadow:0 6px 0 #0a8fb0}
+.yr{font-size:clamp(90px,18vw,280px);font-weight:900;color:var(--gold);text-shadow:0 6px 0 #c98f00,0 18px 40px rgba(0,0,0,.25);line-height:.9}
+/* Барысжан */
+.mascot{cursor:pointer;position:fixed;left:2vw;bottom:2vh;width:min(24vh,20vw);z-index:3;transition:transform .8s cubic-bezier(.2,1.3,.4,1)}
+.mascot.hide{transform:translateY(120%)}
+.mascot .arm{transform-origin:78% 62%;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.mascot .blink{animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:fixed;left:calc(2vw + min(24vh,20vw) - 2vw);bottom:calc(2vh + min(18vh,15vw));z-index:3;max-width:min(38vw,520px);background:#fff;border-radius:24px;padding:1.6vh 1.6vw;font-weight:800;font-size:clamp(15px,1.6vw,24px);box-shadow:0 10px 30px rgba(0,60,90,.2);transform-origin:0 100%;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.hide{transform:scale(0);opacity:0}
+/* Үнсіздік */
+.candle{width:min(16vh,14vw);margin:2vh auto}
+.flame{transform-origin:50% 100%;animation:fl 1.4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.timer{font-size:clamp(50px,8vw,120px);font-weight:900;color:#fff;margin:1vh 0 0}
+.go-btn{margin-top:3vh;border:0;border-radius:999px;padding:2vh 4vw;font-size:clamp(20px,2.4vw,36px);font-weight:900;background:var(--gold);color:#3b2a00;box-shadow:0 6px 0 #c98f00;transition:transform .15s}
+.go-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f00}
+.go-btn.blue{background:#fff;color:var(--ink);box-shadow:0 6px 0 #0a8fb0}
+.video{width:min(70vw,110vh);aspect-ratio:16/9;border:0;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);margin-top:2vh;background:#000}
+/* Ту */
+.flagbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3vw;align-items:center;width:min(92vw,1300px)}
+.flag{width:100%;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:wavef 4s ease-in-out infinite}
+@keyframes wavef{50%{transform:skewY(-1.5deg) translateY(-4px)}}
+.legend{display:flex;flex-direction:column;gap:1.6vh;text-align:start}
+.legend div{display:flex;align-items:center;gap:1.2vw;background:#fff;border-radius:20px;padding:1.4vh 1.4vw;font-weight:800;font-size:clamp(16px,1.9vw,30px);box-shadow:0 6px 0 rgba(10,143,176,.6)}
+.legend b{display:grid;place-items:center;width:clamp(40px,4vw,64px);height:clamp(40px,4vw,64px);border-radius:16px;flex:none;font-size:clamp(20px,2.4vw,36px)}
+/* Рәміздер */
+.symbols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;width:min(90vw,1200px);margin-top:4vh}
+.sym{background:#fff;border-radius:28px;padding:3vh 2vw;box-shadow:0 8px 0 #0a8fb0;font-weight:900;font-size:clamp(22px,2.6vw,40px)}
+.sym svg{width:70%;height:auto;display:block;margin:0 auto 2vh}
+/* Ұпай тақтасы */
+.score{position:fixed;top:2vh;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:1.5vw;transition:transform .5s,opacity .5s}
+.score.hide{transform:translate(-50%,-150%);opacity:0}
+.team{display:flex;align-items:center;gap:1vw;background:#fff;border-radius:999px;padding:.8vh .8vw .8vh 1.6vw;box-shadow:0 6px 0 rgba(0,0,0,.15);font-weight:900;font-size:clamp(14px,1.6vw,24px)}
+.team.a{border:4px solid var(--sky)}.team.b{border:4px solid var(--gold)}
+.team span[contenteditable]{outline:none;min-width:3ch;white-space:nowrap}
+.team .pts{display:grid;place-items:center;min-width:clamp(40px,3.6vw,60px);height:clamp(40px,3.6vw,60px);border-radius:50%;color:#fff;font-size:clamp(20px,2.2vw,34px)}
+.team.a .pts{background:var(--sky)}.team.b .pts{background:#e0a800}
+.team button{border:0;width:clamp(34px,3vw,48px);height:clamp(34px,3vw,48px);border-radius:50%;background:#eef6f9;font-weight:900;font-size:clamp(18px,2vw,28px);color:var(--ink)}
+.pts.bump{animation:bump .5s}
+@keyframes bump{50%{transform:scale(1.4)}}
+/* Мақал карточкасы */
+.flip{perspective:1400px;width:min(80vw,1100px);height:min(42vh,420px);margin-top:3vh;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;padding:3vh 3vw;border-radius:32px;backface-visibility:hidden;font-weight:900;font-size:clamp(28px,4.4vw,72px);line-height:1.15;box-shadow:0 12px 0 rgba(0,0,0,.12),0 24px 50px rgba(0,60,90,.2)}
+.face.f{background:#fff;color:var(--ink)}
+.face.b{background:linear-gradient(135deg,#FEC50C,#ffdf6b);color:#3b2a00;transform:rotateY(180deg)}
+.face small{display:block;font-size:.4em;font-weight:800;opacity:.6;margin-top:1vh}
+.dots{display:flex;gap:10px;margin-top:3vh}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:#fff}
+.row{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center;margin-top:3vh}
+/* Викторина */
+.q{font-size:clamp(28px,4vw,64px);font-weight:900;color:#fff;text-shadow:0 3px 0 #0a8fb0;max-width:24ch}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;width:min(92vw,1300px);margin-top:4vh}
+.opt{border:0;border-radius:28px;padding:4vh 1vw;font-weight:900;font-size:clamp(22px,3vw,48px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.2);transition:transform .2s}
+.opt:nth-child(1){background:#ff8a65}.opt:nth-child(2){background:#7e57c2}.opt:nth-child(3){background:#26a69a}
+.opt:hover{transform:translateY(-4px)}
+.opt.right{background:#43a047!important;animation:bump .6s}
+.opt.right::after{content:" ✓"}
+.opt.wrong{opacity:.45;animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* Ағаш */
+.treewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:2vw;width:min(96vw,1400px);align-items:center}
+#tree{width:100%;height:min(66vh,640px)}
+#tree .heart{transform-box:fill-box;transform-origin:center;animation:grow .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes grow{from{transform:scale(0)}}
+.side{display:flex;flex-direction:column;gap:2vh}
+.side input{width:100%;border:4px solid #fff;border-radius:20px;padding:1.6vh 1.4vw;font:800 clamp(16px,1.8vw,28px) Nunito,sans-serif;color:var(--ink);outline:none}
+.side input:focus{border-color:var(--gold)}
+.promise{min-height:12vh;background:#fff;border-radius:24px;padding:2vh 1.6vw;font-weight:900;font-size:clamp(20px,2.4vw,38px);box-shadow:0 8px 0 #0a8fb0;display:grid;place-items:center}
+.count{font-weight:900;color:#fff;font-size:clamp(18px,2vw,30px);text-shadow:0 2px 0 #0a8fb0}
+/* Басқару */
+.nav{position:fixed;right:2vw;bottom:2.5vh;z-index:5;display:flex;gap:12px}
+.nav button{width:clamp(52px,5vw,76px);height:clamp(52px,5vw,76px);border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:clamp(22px,2.4vw,36px);font-weight:900;box-shadow:0 6px 0 #0a8fb0}
+.nav button:active{transform:translateY(4px);box-shadow:0 2px 0 #0a8fb0}
+#prog{position:fixed;left:0;bottom:0;height:6px;background:var(--gold);z-index:5;transition:width .6s}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:6}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media(max-width:800px){.flagbox,.treewrap{grid-template-columns:1fr}.opts,.symbols{grid-template-columns:1fr}.mascot,.bubble{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="scene" data-mood="day" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <svg class="cloud" style="top:12vh;width:16vw;animation-duration:70s" viewBox="0 0 200 80"><path d="M30 70a28 28 0 0 1 8-55 38 38 0 0 1 70-5 30 30 0 0 1 55 20 22 22 0 0 1 7 40z"/></svg>
+  <svg class="cloud" style="top:28vh;width:11vw;animation-duration:95s;animation-delay:-40s" viewBox="0 0 200 80"><path d="M30 70a28 28 0 0 1 8-55 38 38 0 0 1 70-5 30 30 0 0 1 55 20 22 22 0 0 1 7 40z"/></svg>
+  <svg class="cloud" style="top:6vh;width:9vw;animation-duration:120s;animation-delay:-80s" viewBox="0 0 200 80"><path d="M30 70a28 28 0 0 1 8-55 38 38 0 0 1 70-5 30 30 0 0 1 55 20 22 22 0 0 1 7 40z"/></svg>
+  <svg class="sun" viewBox="0 0 200 200"><g class="rays" id="rays"></g><circle cx="100" cy="100" r="46" fill="#FEC50C"/></svg>
+  <svg class="eagle" viewBox="0 0 120 60"><g class="w"><path d="M60 34C46 18 26 10 2 12c18 6 30 14 40 26 8-2 13-3 18-4zM60 34c14-16 34-24 58-22-18 6-30 14-40 26-8-2-13-3-18-4z" fill="#d79c00"/></g><path d="M54 32h12l-2 12h-8z" fill="#c98f00"/><circle cx="60" cy="31" r="5" fill="#d79c00"/></svg>
+  <svg class="land" viewBox="0 0 1600 420" preserveAspectRatio="none">
+    <path d="M0 230L160 120 260 180 420 60 560 170 700 90 860 190 1000 70 1150 170 1300 100 1460 180 1600 110V420H0z" fill="#7fa7c4"/>
+    <path d="M380 92L420 60 462 94 440 88 420 100 400 86zM960 102L1000 70 1040 104 1018 96 1000 110 980 96zM1262 128L1300 100 1338 130 1318 124 1300 136 1282 124z" fill="#fff"/>
+    <path class="grass2" d="M0 300C200 240 420 290 640 260S1080 230 1300 270 1520 250 1600 260V420H0z" fill="#9ccc65"/>
+    <path class="grass" d="M0 340C260 300 520 350 800 320S1300 300 1600 330V420H0z" fill="#7cb342"/>
+    <g transform="translate(1180 228)"><path d="M0 70V36Q0 0 60 0T120 36V70z" fill="#fff8e7"/><path d="M0 36Q0 0 60 0T120 36" fill="none" stroke="#c98f00" stroke-width="6"/><path d="M44 70V40h32v30z" fill="#b5651d"/><path d="M8 50h104" stroke="#e53935" stroke-width="5" stroke-dasharray="10 6"/></g>
+  </svg>
+</div>
+<canvas id="conf"></canvas>
+
+<svg class="mascot" id="mascot" viewBox="0 0 220 240" aria-hidden="true">
+  <ellipse cx="110" cy="200" rx="62" ry="40" fill="#eef3f7"/>
+  <circle cx="84" cy="198" r="6" fill="#6b7b8c"/><circle cx="128" cy="212" r="5" fill="#6b7b8c"/><circle cx="140" cy="190" r="6" fill="#6b7b8c"/>
+  <path d="M168 210c30 0 40-30 26-46" fill="none" stroke="#eef3f7" stroke-width="16" stroke-linecap="round"/>
+  <g class="arm"><path d="M150 176c22-10 34-30 30-52" fill="none" stroke="#eef3f7" stroke-width="18" stroke-linecap="round"/><circle cx="180" cy="122" r="12" fill="#eef3f7"/></g>
+  <circle cx="58" cy="46" r="20" fill="#eef3f7"/><circle cx="58" cy="46" r="9" fill="#f7b6c2"/>
+  <circle cx="162" cy="46" r="20" fill="#eef3f7"/><circle cx="162" cy="46" r="9" fill="#f7b6c2"/>
+  <circle cx="110" cy="100" r="66" fill="#f5f8fb"/>
+  <circle cx="70" cy="70" r="6" fill="#8796a6"/><circle cx="150" cy="66" r="6" fill="#8796a6"/><circle cx="62" cy="120" r="5" fill="#8796a6"/><circle cx="160" cy="124" r="5" fill="#8796a6"/><circle cx="110" cy="48" r="5" fill="#8796a6"/>
+  <g class="blink" style="transform-origin:110px 96px"><ellipse cx="86" cy="96" rx="11" ry="14" fill="#1e3a4c"/><ellipse cx="134" cy="96" rx="11" ry="14" fill="#1e3a4c"/><circle cx="90" cy="90" r="4" fill="#fff"/><circle cx="138" cy="90" r="4" fill="#fff"/></g>
+  <circle cx="66" cy="118" r="9" fill="#ffc7d1" opacity=".7"/><circle cx="154" cy="118" r="9" fill="#ffc7d1" opacity=".7"/>
+  <path d="M102 114h16l-8 9z" fill="#f48fb1"/>
+  <path d="M96 128q14 12 28 0" fill="none" stroke="#1e3a4c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 160h80" stroke="#00AFCA" stroke-width="12" stroke-linecap="round"/><circle cx="110" cy="160" r="9" fill="#FEC50C"/>
+</svg>
+<div class="bubble hide" id="bubble"></div>
+
+<div class="score hide" id="score">
+  <div class="team a"><span contenteditable="true" spellcheck="false">1-команда</span><button data-t="a" data-v="-1" aria-label="минус">−</button><b class="pts" id="pa">0</b><button data-t="a" data-v="1" aria-label="плюс">+</button></div>
+  <div class="team b"><span contenteditable="true" spellcheck="false">2-команда</span><button data-t="b" data-v="-1" aria-label="минус">−</button><b class="pts" id="pb">0</b><button data-t="b" data-v="1" aria-label="плюс">+</button></div>
+</div>
+
+<main class="deck" id="deck">
+  <section class="s" data-mood="day" data-say="Сәлеметсіздер ме! Бүгін біз туған еліміз туралы сөйлесеміз.">
+    <h1 class="pop" style="--d:.2s">Менің Отаным —</h1>
+    <h1 class="pop" style="--d:.6s;color:var(--gold);text-shadow:0 5px 0 #c98f00,0 12px 30px rgba(0,0,0,.25)"><span class="bounce">Қазақстан!</span></h1>
+    <p class="big pop" style="--d:1.1s">Желтоқсан оқиғасы мен Тәуелсіздік күніне арналған іс-шара · 1–3 сынып</p>
+  </section>
+
+  <section class="s" data-mood="night" data-nomascot>
+    <h2 class="pop" style="--d:.2s">Бір минут үнсіздік</h2>
+    <svg class="candle pop" style="--d:.5s" viewBox="0 0 100 160"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="40" r="40" fill="url(#glow)"/><path class="flame" d="M50 8c10 14 14 22 14 30a14 14 0 0 1-28 0c0-8 4-16 14-30z" fill="#ffb300"/><rect x="32" y="62" width="36" height="90" rx="8" fill="#fff8e7"/><path d="M50 52v12" stroke="#5d4037" stroke-width="3"/></svg>
+    <p class="big pop" style="--d:.8s;background:rgba(255,255,255,.12);color:#fff;box-shadow:none">Ел үшін батыл болған ағалар мен апаларды еске аламыз</p>
+    <div class="timer" id="timer">60</div>
+    <button class="go-btn pop" style="--d:1s" id="startTimer">▶ Бастау</button>
+  </section>
+
+  <section class="s" data-mood="flag" data-nomascot>
+    <h2 class="pop" style="--d:.2s">Мемлекеттік Әнұран</h2>
+    <p class="big pop" style="--d:.5s">Барлығымыз орнымыздан тұрамыз! «Менің Қазақстаным»</p>
+    <div id="anthemBox" class="pop" style="--d:.8s"></div>
+  </section>
+
+  <section class="s" data-mood="day" data-say="Мен — Барысжанмын! Қазақ тауларында тұратын қар барысымын. Бүгін сендермен бірге саяхаттаймын!">
+    <h2 class="pop" style="--d:.2s">Сәлем, балалар!</h2>
+    <p class="big pop" style="--d:.6s">Бүгін біз бірге еліміздің ең маңызды мерекесі туралы білеміз</p>
+  </section>
+
+  <section class="s" data-mood="day" data-say="Мысалы, сенің үйіңде тек сенің отбасың шешім қабылдайды ғой. Ел де солай!">
+    <h2 class="pop" style="--d:.2s">Тәуелсіздік деген не?</h2>
+    <p class="big pop" style="--d:.6s">Еліміз өз тілімен, өз туымен, өз шешімімен өмір сүреді</p>
+    <div class="chips"><span class="chip pop" style="--d:1s">🗣 Өз тіліміз</span><span class="chip pop" style="--d:1.2s">🏳 Өз туымыз</span><span class="chip pop" style="--d:1.4s">🏡 Өз үйіміз</span></div>
+  </section>
+
+  <section class="s" data-mood="spring" data-say="16 желтоқсан — еліміздің туған күні. Сондықтан біз оны үлкен мереке етіп тойлаймыз!" data-confetti>
+    <div class="yr pop" style="--d:.2s">16</div>
+    <h2 class="pop" style="--d:.6s">желтоқсан — Тәуелсіздік күні</h2>
+    <p class="big pop" style="--d:1s">1991 жылы Қазақстан тәуелсіз ел болды. Бұл — еліміздің туған күні!</p>
+  </section>
+
+  <section class="s" data-mood="winter" data-say="Ол жастар ешкімді ренжіткен жоқ. Олар тек әділдік сұрады. Сондықтан оларды батыр деп атаймыз.">
+    <h2 class="pop" style="--d:.2s">Желтоқсан оқиғасы</h2>
+    <div class="yr pop" style="--d:.5s;font-size:clamp(70px,12vw,180px)">1986</div>
+    <p class="big pop" style="--d:.9s">Қақаған қыста Алматыда жастар алаңға шықты. Олар еліміз үшін әділдік сұрады. Олар өте батыл болды!</p>
+  </section>
+
+  <section class="s" data-mood="winter" data-say="Сол батыл жастардың арқасында біз бүгін тәуелсіз елде өмір сүреміз. Рахмет оларға!">
+    <h2 class="pop" style="--d:.2s">Біз оларды ұмытпаймыз</h2>
+    <div class="chips"><span class="chip pop" style="--d:.6s">💙 Батылдық</span><span class="chip pop" style="--d:.8s">⭐ Ерлік</span><span class="chip pop" style="--d:1s">🕊 Еркіндік</span></div>
+  </section>
+
+  <section class="s" data-mood="day" data-say="Әр елдің өз белгілері бар. Оларды рәміздер дейміз. Бізде үшеу!">
+    <h2 class="pop" style="--d:.2s">Еліміздің рәміздері</h2>
+    <div class="symbols">
+      <div class="sym pop" style="--d:.5s"><svg viewBox="0 0 120 70"><rect width="120" height="70" rx="4" fill="#00AFCA"/><circle cx="66" cy="28" r="11" fill="#FEC50C"/><path d="M48 46q18-10 36 0" fill="none" stroke="#FEC50C" stroke-width="4"/><path d="M8 4v62" stroke="#FEC50C" stroke-width="6" stroke-dasharray="6 4"/></svg>Ту</div>
+      <div class="sym pop" style="--d:.8s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#00AFCA"/><circle cx="60" cy="60" r="40" fill="none" stroke="#FEC50C" stroke-width="6"/><path d="M60 22l8 20h-16z" fill="#FEC50C"/><circle cx="60" cy="60" r="14" fill="#FEC50C"/><path d="M30 80q-10-20 6-36M90 80q10-20-6-36" stroke="#fff" stroke-width="6" fill="none"/></svg>Елтаңба</div>
+      <div class="sym pop" style="--d:1.1s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#FEC50C"/><path d="M48 84V34l34-8v50" fill="none" stroke="#0d3b52" stroke-width="7"/><circle cx="40" cy="84" r="10" fill="#0d3b52"/><circle cx="74" cy="76" r="10" fill="#0d3b52"/></svg>Әнұран</div>
+    </div>
+  </section>
+
+  <section class="s" data-mood="day" data-say="Туымыздағы әр белгінің мағынасы бар. Қаранызшы, қыран да, күн де бар!">
+    <h2 class="pop" style="--d:.2s">Біздің Туымыз</h2>
+    <div class="flagbox" style="margin-top:3vh">
+      <svg class="flag pop" style="--d:.5s" viewBox="0 0 300 150"><rect width="300" height="150" fill="#00AFCA"/><g fill="#FEC50C"><g id="fr"></g><circle cx="160" cy="62" r="20"/><path d="M110 92c20-6 36-6 50 2 14-8 30-8 50-2-12 2-24 8-32 16-6-4-12-6-18-6s-12 2-18 6c-8-8-20-14-32-16z"/><path d="M14 0h14v150H14z" opacity=".95"/></g><path d="M21 6v138" stroke="#00AFCA" stroke-width="4" stroke-dasharray="8 6"/></svg>
+      <div class="legend">
+        <div class="pop" style="--d:.8s"><b style="background:#00AFCA;color:#fff">☁</b>Көгілдір — бейбіт, ашық аспан</div>
+        <div class="pop" style="--d:1s"><b style="background:#FEC50C">☀</b>Күн — жарық пен молшылық</div>
+        <div class="pop" style="--d:1.2s"><b style="background:#FEC50C">🦅</b>Қыран — еркіндік</div>
+        <div class="pop" style="--d:1.4s"><b style="background:#FEC50C">✦</b>Ою-өрнек — халқымыздың өнері</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" data-mood="day" data-game data-say="Ал енді ойын! Мен мақалдың басын айтамын, сендер жалғасын табыңдар. Қай команда бірінші?">
+    <h2 class="pop" style="--d:.2s">1-ойын: Мақалдың жалғасын тап!</h2>
+    <div class="flip pop" id="flip" style="--d:.5s" role="button" tabindex="0" aria-label="Жауабын ашу"><div class="in"><div class="face f" id="pf"></div><div class="face b" id="pb2"></div></div></div>
+    <div class="dots" id="pdots"></div>
+    <div class="row"><button class="go-btn blue" id="pPrev">← Алдыңғы</button><button class="go-btn" id="pShow">Жауабын ашу</button><button class="go-btn blue" id="pNext">Келесі →</button></div>
+  </section>
+
+  <section class="s" data-mood="day" data-game data-say="Енді Қазақстан туралы сұрақтар! Дұрыс жауапты тапсаңдар, командаңа ұпай!">
+    <h2 class="pop" style="--d:.2s;font-size:clamp(26px,3.4vw,52px)">2-ойын: Қазақстан туралы сұрақтар</h2>
+    <div class="q pop" id="qq" style="--d:.4s;margin-top:3vh"></div>
+    <div class="opts" id="qo"></div>
+    <div class="dots" id="qdots"></div>
+    <div class="row"><button class="go-btn blue" id="qPrev">← Алдыңғы</button><button class="go-btn blue" id="qNext">Келесі сұрақ →</button></div>
+  </section>
+
+  <section class="s" data-mood="spring" data-say="Әр бала бір жүрек қосады! Сен Отаныңа не бере аласың? Айтып, жүрекшені ағашқа іл!">
+    <h2 class="pop" style="--d:.2s;font-size:clamp(28px,4vw,62px)">Мен Отаныма не бере аламын?</h2>
+    <div class="treewrap" style="margin-top:1vh">
+      <svg id="tree" viewBox="0 0 600 560" aria-label="Тәуелсіздік ағашы"><path d="M280 560c10-90 6-170-10-240l40-2c-10 80-10 160 6 242z" fill="#8d5a2b"/><path d="M290 330c-50-40-110-50-160-40M300 310c40-60 100-80 170-70M296 380c-60-10-110 10-150 40M304 400c50-20 110-10 150 30" stroke="#8d5a2b" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="300" cy="230" rx="250" ry="200" fill="#81c784" opacity=".55"/><g id="hearts"></g></svg>
+      <div class="side">
+        <div class="promise" id="promise">Жүрек қос! ❤</div>
+        <input id="pin" placeholder="Баланың уәдесін жазыңыз…" maxlength="60" aria-label="Уәде">
+        <button class="go-btn" id="addHeart">❤ Жүрек қосу</button>
+        <button class="go-btn blue" id="randHeart">🎲 Мысал уәде</button>
+        <div class="count" id="hcount">0 жүрек</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" data-mood="spring" data-confetti data-say="Сендер — Қазақстанның болашағысыңдар! Рахмет, балалар!">
+    <h1 class="pop" style="--d:.2s"><span class="bounce">Біз — Қазақстанның болашағымыз!</span></h1>
+    <p class="big pop" style="--d:.8s">Еліміз — біздің ортақ үйіміз. Рахмет, балалар!</p>
+  </section>
+</main>
+
+<div class="nav"><button id="prev" aria-label="Алдыңғы">←</button><button id="fs" aria-label="Толық экран">⛶</button><button id="next" aria-label="Келесі">→</button></div>
+<div id="prog"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const slides = [...document.querySelectorAll('.s')];
+let idx = 0, timer = null;
+
+/* Күн шуақтары мен тудағы күн */
+const rays = $('#rays');
+for (let i = 0; i < 32; i++) { const a = i * 360 / 32; rays.insertAdjacentHTML('beforeend', `<path d="M100 18l5 26h-10z" fill="#FEC50C" transform="rotate(${a} 100 100)"/>`) }
+const fr = $('#fr');
+for (let i = 0; i < 32; i++) { const a = i * 360 / 32; fr.insertAdjacentHTML('beforeend', `<path d="M160 30l2.4 9h-4.8z" transform="rotate(${a} 160 62)"/>`) }
+const st = $('#stars');
+for (let i = 0; i < 90; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + '%'; e.style.top = Math.random() * 60 + '%'; e.style.animationDelay = (-Math.random() * 3) + 's'; st.appendChild(e) }
+
+/* Әнұран: өз сайтыңызда — ішінде ойнайды; басқа жерде — YouTube-та ашылады */
+const ANTHEM = 'n1qPHe2ONu0';
+const canEmbed = !/claude|claudeusercontent|anthropic/i.test(location.hostname) && location.protocol.startsWith('http');
+$('#anthemBox').innerHTML = canEmbed
+  ? `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${ANTHEM}?rel=0" title="Әнұран" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
+  : `<a class="go-btn" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/watch?v=${ANTHEM}" target="_blank" rel="noopener">▶ Әнұранды қосу</a>`;
+
+/* Конфетти */
+const cv = $('#conf'), cx = cv.getContext('2d'); let parts = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight }
+addEventListener('resize', size); size();
+function confetti(n = 160) {
+  const cols = ['#00AFCA', '#FEC50C', '#ff8a65', '#7e57c2', '#43a047', '#fff'];
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 300, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, r: 5 + Math.random() * 7, c: cols[i % cols.length], a: Math.random() * 6, life: 0 });
+}
+(function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life < 220 && p.y < cv.height + 40);
+  for (const p of parts) { p.life++; p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore() }
+  requestAnimationFrame(loop);
+})();
+
+/* Слайд ауыстыру */
+function show(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  slides[idx].classList.remove('on'); idx = n; const s = slides[idx];
+  void s.offsetWidth; s.classList.add('on');
+  $('#scene').dataset.mood = s.dataset.mood || 'day';
+  $('#mascot').classList.toggle('hide', s.hasAttribute('data-nomascot'));
+  const b = $('#bubble');
+  b.classList.add('hide');
+  clearTimeout(window._bt);
+  if (s.dataset.say && !s.hasAttribute('data-nomascot')) setTimeout(() => { if (slides[idx] === s) say(s.dataset.say) }, 1400);
+  $('#score').classList.toggle('hide', !s.hasAttribute('data-game'));
+  $('#prog').style.width = ((idx + 1) / slides.length * 100) + '%';
+  if (s.hasAttribute('data-confetti')) setTimeout(() => confetti(), 900);
+  clearInterval(timer); $('#timer').textContent = '60';
+  try { history.replaceState(null, '', '#s' + (idx + 1)) } catch (e) {}
+}
+function say(t) {
+  const b = $('#bubble'); b.textContent = t; b.classList.remove('hide');
+  clearTimeout(window._bt); window._bt = setTimeout(() => b.classList.add('hide'), 7000);
+}
+$('#mascot').onclick = () => { const d = slides[idx].dataset.say; if (d) say(d) };
+$('#bubble').onclick = () => $('#bubble').classList.add('hide');
+const next = () => show(idx + 1), prev = () => show(idx - 1);
+$('#next').onclick = next; $('#prev').onclick = prev;
+$('#fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}) } catch (e) {} };
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,[contenteditable]')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next() }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev() }
+  else if (e.key === 'f' || e.key === 'F') $('#fs').click();
+});
+
+/* Үнсіздік таймері */
+$('#startTimer').onclick = () => {
+  clearInterval(timer); let left = 60; $('#timer').textContent = left;
+  timer = setInterval(() => { left--; $('#timer').textContent = Math.max(0, left); if (left <= 0) clearInterval(timer) }, 1000);
+};
+
+/* Ұпай */
+const pts = { a: 0, b: 0 };
+document.querySelectorAll('.team button').forEach(btn => btn.onclick = () => {
+  const t = btn.dataset.t; pts[t] = Math.max(0, pts[t] + Number(btn.dataset.v));
+  const el = $('#p' + t); el.textContent = pts[t]; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  if (btn.dataset.v === '1') confetti(40);
+});
+
+/* 1-ойын: мақалдар */
+const PROV = [
+  ['Отан — оттан да …', 'ыстық'],
+  ['Туған жер — алтын …', 'бесік'],
+  ['Отан отбасынан …', 'басталады'],
+  ['Туған жердің жусаны да …', 'хош иісті'],
+  ['Отансыз адам — …', 'ормансыз бұлбұл']
+];
+let pi = 0;
+const flip = $('#flip');
+function drawP() {
+  flip.classList.remove('open');
+  setTimeout(() => {
+    $('#pf').innerHTML = `<div>${PROV[pi][0]}<small>Жалғасын тап!</small></div>`;
+    $('#pb2').innerHTML = `<div>${PROV[pi][0].replace(' …', '')} <u>${PROV[pi][1]}</u>!</div>`;
+  }, 250);
+  $('#pdots').innerHTML = PROV.map((_, i) => `<i class="${i === pi ? 'on' : ''}"></i>`).join('');
+}
+const openP = () => { if (!flip.classList.contains('open')) { flip.classList.add('open'); confetti(60) } };
+flip.onclick = openP; flip.onkeydown = e => { if (e.key === 'Enter') openP() };
+$('#pShow').onclick = openP;
+$('#pNext').onclick = () => { pi = (pi + 1) % PROV.length; drawP() };
+$('#pPrev').onclick = () => { pi = (pi - 1 + PROV.length) % PROV.length; drawP() };
+drawP();
+
+/* 2-ойын: викторина */
+const QUIZ = [
+  ['Еліміздің бас қаласы қай қала?', ['Алматы', 'Астана', 'Шымкент'], 1],
+  ['Туымыз қандай түсті?', ['Көгілдір', 'Қызыл', 'Жасыл'], 0],
+  ['Туымызда қандай құс бар?', ['Аққу', 'Қыран', 'Тауық'], 1],
+  ['Еліміздің ақшасы қалай аталады?', ['Теңге', 'Рубль', 'Доллар'], 0],
+  ['Тәуелсіздік күні қашан?', ['1 қыркүйек', '22 наурыз', '16 желтоқсан'], 2],
+  ['Әнұранымыздың аты?', ['«Менің Қазақстаным»', '«Атамекен»', '«Қара жорға»'], 0],
+  ['Қазақтың ұлттық баспанасы?', ['Шатыр', 'Киіз үй', 'Зәулім үй'], 1],
+  ['Қазақтың ұлттық аспабы?', ['Скрипка', 'Гитара', 'Домбыра'], 2]
+];
+let qi = 0;
+function drawQ() {
+  const [q, opts, r] = QUIZ[qi];
+  $('#qq').textContent = (qi + 1) + '. ' + q;
+  const box = $('#qo'); box.innerHTML = '';
+  opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
+    b.onclick = () => {
+      if (box.dataset.done) return;
+      if (i === r) { b.classList.add('right'); box.dataset.done = 1; confetti(90) }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong') }
+    };
+    box.appendChild(b);
+  });
+  delete box.dataset.done;
+  $('#qdots').innerHTML = QUIZ.map((_, i) => `<i class="${i === qi ? 'on' : ''}"></i>`).join('');
+}
+$('#qNext').onclick = () => { qi = (qi + 1) % QUIZ.length; drawQ() };
+$('#qPrev').onclick = () => { qi = (qi - 1 + QUIZ.length) % QUIZ.length; drawQ() };
+drawQ();
+
+/* Финал: Тәуелсіздік ағашы */
+const IDEAS = ['Жақсы оқимын 📚', 'Ата-анама көмектесемін 🏠', 'Ана тілімді құрметтеймін 🗣', 'Табиғатты қорғаймын 🌳', 'Досыма мейірімді боламын 🤝', 'Ағаш отырғызамын 🌱', 'Спортпен айналысамын ⚽', 'Үлкендерді сыйлаймын 🙏', 'Таза жүремін, қоқыс тастамаймын ♻', 'Еңбекқор боламын 💪'];
+const HCOL = ['#e53935', '#ff7043', '#ec407a', '#FEC50C', '#00AFCA', '#ab47bc'];
+let hn = 0;
+function addHeart(text) {
+  text = (text || '').trim() || IDEAS[Math.floor(Math.random() * IDEAS.length)];
+  let x, y, tries = 0;
+  do { const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()); x = 300 + Math.cos(a) * r * 225; y = 230 + Math.sin(a) * r * 175; tries++ } while (tries < 5 && y > 400);
+  const c = HCOL[hn % HCOL.length], s = .9 + Math.random() * .5;
+  $('#hearts').insertAdjacentHTML('beforeend', `<path class="heart" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)}) rotate(${(Math.random() * 30 - 15).toFixed(0)})" d="M0 8C-14-6-24 6-12 16L0 26 12 16C24 6 14-6 0 8z" fill="${c}" stroke="#fff" stroke-width="2"><title>${text.replace(/[<>&"]/g, '')}</title></path>`);
+  hn++;
+  const p = $('#promise'); p.textContent = 'Мен Отаныма: ' + text; p.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' });
+  $('#hcount').textContent = hn + ' жүрек';
+  if (hn % 10 === 0) confetti(120);
+}
+$('#addHeart').onclick = () => { addHeart($('#pin').value); $('#pin').value = ''; $('#pin').focus() };
+$('#pin').onkeydown = e => { if (e.key === 'Enter') $('#addHeart').click() };
+$('#randHeart').onclick = () => addHeart('');
+
+const m = /^#s(\d+)$/.exec(location.hash);
+show(m ? +m[1] - 1 : 0);
+}
+</script>
+</body>
+</html>
