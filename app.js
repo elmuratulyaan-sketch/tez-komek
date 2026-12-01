@@ -14,7 +14,7 @@ const T = {
     catalog: 'Бағалар', cabinet: 'Кабинет', admin: 'Админ', login: 'Кіру', logout: 'Шығу', register: 'Тіркелу',
     heroT: 'Презентация, реферат, сабақ жоспары — жасап береміз',
     heroP: 'Мұғалімдерге, оқушыларға, студенттерге және магистранттарға сапалы жұмыс. WhatsApp-қа жазасыз, Kaspi арқылы төлейсіз — дайын жұмыс жеке кабинетіңізде ашылады.',
-    toCatalog: 'Бағаларды көру', order: 'Тапсырыс беру', pricesP: 'Тапсырыс WhatsApp арқылы қабылданады. Тақырыбын, мерзімін жазыңыз — бәрін келісеміз.', deal: 'Келісім бойынша', calcQ: 'Неше керек?', promo: 'Промокод', promoOk: 'Промокод қабылданды', promoBad: 'Мұндай промокод жоқ', urgentW: 'Шұғыл', total: 'Барлығы', pfT: 'Жұмыс мысалдары', pfP: 'Біз жасаған жұмыстардан үлгі — ашып көріңіз.', pfOpen: 'Ашып көру', offT: 'Акциялар', promoUse: 'промокод:', revT: 'Клиенттер пікірлері', revP: 'Нақты клиенттеріміздің пікірлері.', prjT: 'Клиенттер жобалары', prjP: 'Жасаған жұмыстарымыздан үзінділер. Толық нұсқасы тек тапсырыс иесінде.', aboutT: 'Біз туралы', privT: 'Құпиялылық саясаты', consent: 'Тіркелу арқылы сіз келісесіз:', contactsT: 'Байланыс', needLogin: 'Тапсырыс беру үшін аккаунтқа кіріңіз немесе тіркеліңіз', loginHint: 'Тапсырыс беру үшін тіркелу керек — 1 минут', promoFirst: 'Промокод тек алғашқы тапсырысқа жарамды', orders: 'Тапсырыстар', myOrders: 'Менің тапсырыстарым', noOrders: 'Әзірге тапсырыс жоқ.', st_new: 'Жаңа', st_in_work: 'Жұмыста', st_done: 'Дайын', st_cancelled: 'Бас тартылды', orderSent: 'Тапсырыс жіберілді! WhatsApp-та хабарламаны жіберіңіз.', orderNo: 'Тапсырыс', client: 'Клиент', waOrder: 'Сәлеметсіз бе! Жаңа тапсырыс', askWa: 'WhatsApp-қа жазу', waHi: 'Сәлеметсіз бе! Тапсырыс бергім келеді:', start: 'Тіркелу — тегін',
+    toCatalog: 'Бағаларды көру', order: 'Тапсырыс беру', pricesP: 'Тапсырыс WhatsApp арқылы қабылданады. Тақырыбын, мерзімін жазыңыз — бәрін келісеміз.', deal: 'Келісім бойынша', calcQ: 'Неше керек?', promo: 'Промокод', promoOk: 'Промокод қабылданды', promoBad: 'Мұндай промокод жоқ', urgentW: 'Шұғыл', total: 'Барлығы', pfT: 'Жұмыс мысалдары', pfP: 'Біз жасаған жұмыстардан үлгі — ашып көріңіз.', pfOpen: 'Ашып көру', offT: 'Акциялар', promoUse: 'промокод:', act: 'Белсенділік', online: 'Онлайн', lastSeen: 'Соңғы рет', nowOpen: 'Қазір ашық', devices: 'Құрылғылар', opens: 'Ашылымдар', block: 'Бұғаттау', unblock: 'Ашу', kick: 'Шығару', blockedL: 'Бұғатталған', events: 'Соңғы оқиғалар', ev_login: 'кірді', ev_open: 'ашты', ev_kicked: 'шығарылды (басқа құрылғы)', kickedMsg: 'Аккаунтыңызға басқа құрылғыдан кірді. Бір аккаунт бір уақытта тек бір құрылғыда жұмыс істейді. Бұл сіз болмасаңыз, құпиясөзді ауыстырыңыз.', blockedMsg: 'Аккаунтыңыз уақытша бұғатталды. Сұрақ болса, WhatsApp-қа жазыңыз.', viewFull: 'Толық экран', toCab: 'Кабинет', manyDev: 'Көп құрылғы!', never: 'ешқашан', revT: 'Клиенттер пікірлері', revP: 'Нақты клиенттеріміздің пікірлері.', prjT: 'Клиенттер жобалары', prjP: 'Жасаған жұмыстарымыздан үзінділер. Толық нұсқасы тек тапсырыс иесінде.', aboutT: 'Біз туралы', privT: 'Құпиялылық саясаты', consent: 'Тіркелу арқылы сіз келісесіз:', contactsT: 'Байланыс', needLogin: 'Тапсырыс беру үшін аккаунтқа кіріңіз немесе тіркеліңіз', loginHint: 'Тапсырыс беру үшін тіркелу керек — 1 минут', promoFirst: 'Промокод тек алғашқы тапсырысқа жарамды', orders: 'Тапсырыстар', myOrders: 'Менің тапсырыстарым', noOrders: 'Әзірге тапсырыс жоқ.', st_new: 'Жаңа', st_in_work: 'Жұмыста', st_done: 'Дайын', st_cancelled: 'Бас тартылды', orderSent: 'Тапсырыс жіберілді! WhatsApp-та хабарламаны жіберіңіз.', orderNo: 'Тапсырыс', client: 'Клиент', waOrder: 'Сәлеметсіз бе! Жаңа тапсырыс', askWa: 'WhatsApp-қа жазу', waHi: 'Сәлеметсіз бе! Тапсырыс бергім келеді:', start: 'Тіркелу — тегін',
     whoT: 'Сіз кімсіз?', whoP: 'Таңдаңыз — сізге лайықты жұмыс жасауға көмектеседі.', from: 'бастап',
     newT: 'Бағалар', all: 'Толығырақ',
     s1T: 'WhatsApp-қа жазыңыз', s1P: 'Не керек екенін, тақырыбын және мерзімін айтыңыз.',
@@ -37,7 +37,7 @@ const T = {
     approve: 'Төленді', reject: 'Бас тарту', grant: 'Доступ беру', choose: 'Жұмысты таңдаңыз',
     tKk: 'Атауы (қазақша)', tRu: 'Атауы (орысша)', dKk: 'Сипаттама (қазақша)', dRu: 'Сипаттама (орысша)',
     kind: 'Түрі', price: 'Бағасы, ₸', levels: 'Кімге', cover: 'Мұқаба суреті', link: 'Жұмыс сілтемесі (Canva, Google Drive, т.б.)',
-    file: 'немесе файл (PDF, PPTX, DOCX)', published: 'Каталогта көрінеді', hidden: 'Жасырын',
+    file: 'немесе файл (HTML-презентация, PDF, PPTX, DOCX)', published: 'Каталогта көрінеді', hidden: 'Жасырын',
     confirmDel: 'Шынымен өшіресіз бе?', newPw: 'Жаңа құпиясөз', setPw: 'Құпиясөзді жаңарту',
     demo: 'Демо режим: база әлі қосылмаған. Кез келген email-мен кіріңіз; «admin» деп басталса — админ панель ашылады.', works2: 'Тапсырыс жұмыстары', worksHint: 'Мұнда клиенттерге арналған дайын жұмыстарды қосасыз. Олар ешкімге көрінбейді — тек «Қолданушылар» бөлімінде доступ берген адамның кабинетінде ашылады.',
     foot: 'Сұрақтар бойынша WhatsApp:', loginFirst: 'Алдымен аккаунтқа кіріңіз', noContent: 'Жұмыс әлі жүктелмеген, админге жазыңыз.',
@@ -47,7 +47,7 @@ const T = {
     catalog: 'Цены', cabinet: 'Кабинет', admin: 'Админ', login: 'Войти', logout: 'Выйти', register: 'Регистрация',
     heroT: 'Презентации, рефераты, планы уроков — сделаем для вас',
     heroP: 'Качественные работы для учителей, школьников, студентов и магистрантов. Пишете в WhatsApp, оплачиваете через Kaspi — готовая работа откроется в личном кабинете.',
-    toCatalog: 'Посмотреть цены', order: 'Заказать', pricesP: 'Заказы принимаем в WhatsApp. Напишите тему и срок — всё обсудим.', deal: 'Договорная', calcQ: 'Сколько нужно?', promo: 'Промокод', promoOk: 'Промокод принят', promoBad: 'Такого промокода нет', urgentW: 'Срочно', total: 'Итого', pfT: 'Примеры работ', pfP: 'Образцы наших работ — откройте и посмотрите.', pfOpen: 'Открыть', offT: 'Акции', promoUse: 'промокод:', revT: 'Отзывы клиентов', revP: 'Настоящие отзывы наших клиентов.', prjT: 'Проекты клиентов', prjP: 'Фрагменты наших работ. Полная версия — только у заказчика.', aboutT: 'О нас', privT: 'Политика конфиденциальности', consent: 'Регистрируясь, вы соглашаетесь с документом:', contactsT: 'Контакты', needLogin: 'Чтобы заказать, войдите или зарегистрируйтесь', loginHint: 'Для заказа нужна регистрация — 1 минута', promoFirst: 'Промокод действует только на первый заказ', orders: 'Заказы', myOrders: 'Мои заказы', noOrders: 'Пока нет заказов.', st_new: 'Новый', st_in_work: 'В работе', st_done: 'Готов', st_cancelled: 'Отменён', orderSent: 'Заказ создан! Отправьте сообщение в WhatsApp.', orderNo: 'Заказ', client: 'Клиент', waOrder: 'Здравствуйте! Новый заказ', askWa: 'Написать в WhatsApp', waHi: 'Здравствуйте! Хочу заказать:', start: 'Регистрация — бесплатно',
+    toCatalog: 'Посмотреть цены', order: 'Заказать', pricesP: 'Заказы принимаем в WhatsApp. Напишите тему и срок — всё обсудим.', deal: 'Договорная', calcQ: 'Сколько нужно?', promo: 'Промокод', promoOk: 'Промокод принят', promoBad: 'Такого промокода нет', urgentW: 'Срочно', total: 'Итого', pfT: 'Примеры работ', pfP: 'Образцы наших работ — откройте и посмотрите.', pfOpen: 'Открыть', offT: 'Акции', promoUse: 'промокод:', act: 'Активность', online: 'Онлайн', lastSeen: 'Был(а)', nowOpen: 'Сейчас открыто', devices: 'Устройства', opens: 'Открытия', block: 'Заблокировать', unblock: 'Разблокировать', kick: 'Выкинуть', blockedL: 'Заблокирован', events: 'Последние события', ev_login: 'вошёл(ла)', ev_open: 'открыл(а)', ev_kicked: 'выкинут(а) (другое устройство)', kickedMsg: 'В ваш аккаунт вошли с другого устройства. Один аккаунт работает только на одном устройстве одновременно. Если это не вы — смените пароль.', blockedMsg: 'Ваш аккаунт временно заблокирован. По вопросам пишите в WhatsApp.', viewFull: 'Полный экран', toCab: 'Кабинет', manyDev: 'Много устройств!', never: 'никогда', revT: 'Отзывы клиентов', revP: 'Настоящие отзывы наших клиентов.', prjT: 'Проекты клиентов', prjP: 'Фрагменты наших работ. Полная версия — только у заказчика.', aboutT: 'О нас', privT: 'Политика конфиденциальности', consent: 'Регистрируясь, вы соглашаетесь с документом:', contactsT: 'Контакты', needLogin: 'Чтобы заказать, войдите или зарегистрируйтесь', loginHint: 'Для заказа нужна регистрация — 1 минута', promoFirst: 'Промокод действует только на первый заказ', orders: 'Заказы', myOrders: 'Мои заказы', noOrders: 'Пока нет заказов.', st_new: 'Новый', st_in_work: 'В работе', st_done: 'Готов', st_cancelled: 'Отменён', orderSent: 'Заказ создан! Отправьте сообщение в WhatsApp.', orderNo: 'Заказ', client: 'Клиент', waOrder: 'Здравствуйте! Новый заказ', askWa: 'Написать в WhatsApp', waHi: 'Здравствуйте! Хочу заказать:', start: 'Регистрация — бесплатно',
     whoT: 'Кто вы?', whoP: 'Выберите — так мы сделаем работу под ваш уровень.', from: 'от',
     newT: 'Цены', all: 'Подробнее',
     s1T: 'Напишите в WhatsApp', s1P: 'Расскажите, что нужно: тема и срок.',
@@ -145,13 +145,27 @@ const real = {
   async myOrders(uid) { return raise(await sb.from('orders').select('*').eq('user_id', uid).order('created_at', { ascending: false })) },
   async createOrder(o) { return raise(await sb.from('orders').insert(o).select('id,num').single()) },
   async allOrders() { return raise(await sb.from('orders').select('*, profiles(email,full_name,phone)').order('created_at', { ascending: false })) },
-  async setOrderStatus(id, status) { raise(await sb.from('orders').update({ status }).eq('id', id)) }
+  async setOrderStatus(id, status) { raise(await sb.from('orders').update({ status }).eq('id', id)) },
+  async claim(dev, label) { return raise(await sb.rpc('claim_session', { p_device: dev, p_label: label })) },
+  async ping(dev, pid) { return raise(await sb.rpc('ping', { p_device: dev, p_product: pid || null })) },
+  async logOpen(dev, pid) { raise(await sb.rpc('log_open', { p_device: dev, p_product: pid })) },
+  async fileText(path) { const b = raise(await sb.storage.from('works').download(path)); return await b.text() },
+  async activity() {
+    const [users, sess, devs, evs] = await Promise.all([
+      sb.from('profiles').select('*').order('last_seen', { ascending: false, nullsFirst: false }).then(raise),
+      sb.from('active_session').select('*').then(raise),
+      sb.from('devices').select('*').then(raise),
+      sb.from('activity').select('*').order('created_at', { ascending: false }).limit(300).then(raise)]);
+    return { users, sess, devs, evs };
+  },
+  async setBlocked(uid, v) { raise(await sb.from('profiles').update({ blocked: v }).eq('id', uid)) },
+  async kick(uid) { raise(await sb.from('active_session').upsert({ user_id: uid, device_id: 'admin-kick', updated_at: new Date().toISOString() })) }
 };
 
 const demoDb = {
   products: [],
   content: {},
-  purchases: [], users: [], me: null, orders: [], onum: 0
+  purchases: [], users: [], me: null, orders: [], onum: 0, sess: {}, devs: [], evs: []
 };
 const demo = {
   async user() { return demoDb.me },
@@ -182,7 +196,14 @@ const demo = {
     demoDb.orders.unshift(rec); return { id: rec.id, num: rec.num };
   },
   async allOrders() { return demoDb.orders.map(o => Object.assign({}, o, { profiles: demoDb.users.find(u => u.id === o.user_id) })) },
-  async setOrderStatus(id, status) { demoDb.orders.find(o => o.id === id).status = status }
+  async setOrderStatus(id, status) { demoDb.orders.find(o => o.id === id).status = status },
+  async claim(dev, label) { const u = demoDb.me.id; demoDb.sess[u] = { user_id: u, device_id: dev, updated_at: new Date().toISOString() }; demoDb.devs.push({ user_id: u, device_id: dev, label, last_seen: new Date().toISOString() }); demoDb.evs.unshift({ user_id: u, device_id: dev, event: 'login', created_at: new Date().toISOString() }); return { blocked: false } },
+  async ping(dev, pid) { const s = demoDb.sess[demoDb.me && demoDb.me.id]; if (!s) return { active: true }; if (s.device_id !== dev) return { active: false }; s.updated_at = new Date().toISOString(); s.product_id = pid; return { active: true } },
+  async logOpen(dev, pid) { demoDb.evs.unshift({ user_id: demoDb.me.id, device_id: dev, event: 'open', product_id: pid, created_at: new Date().toISOString() }) },
+  async fileText() { return '<!DOCTYPE html><html><body style="margin:0;display:grid;place-items:center;height:100vh;font:700 40px sans-serif;background:#00AFCA;color:#fff">Демо презентация</body></html>' },
+  async activity() { return { users: demoDb.users, sess: Object.values(demoDb.sess), devs: demoDb.devs, evs: demoDb.evs } },
+  async setBlocked(uid, v) { demoDb.users.find(u => u.id === uid).blocked = v },
+  async kick(uid) { if (demoDb.sess[uid]) demoDb.sess[uid].device_id = 'admin-kick' }
 };
 const api = DEMO ? demo : real;
 
@@ -197,6 +218,47 @@ async function loadMe() {
   S.orders = S.user ? await api.myOrders(S.user.id) : [];
   if (S.profile && !S.filter.level && S.profile.role) S.filter.level = S.profile.role;
 }
+/* Бір аккаунт — бір құрылғы */
+function deviceId() {
+  let d = null;
+  try { d = localStorage.getItem('tk_device') } catch (e) {}
+  if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); try { localStorage.setItem('tk_device', d) } catch (e) {} }
+  return d;
+}
+function deviceLabel() {
+  const u = navigator.userAgent;
+  const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Құрылғы';
+  const br = /Edg\//.test(u) ? 'Edge' : /YaBrowser/.test(u) ? 'Yandex' : /OPR\//.test(u) ? 'Opera' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : '';
+  return os + (br ? ' · ' + br : '');
+}
+const G = { claimed: false, timer: null, viewing: null };
+async function guardStart() {
+  if (!S.user || G.claimed) return;
+  G.claimed = true;
+  try {
+    const r = await api.claim(deviceId(), deviceLabel());
+    if (r && r.blocked) return forceOut('blockedMsg');
+  } catch (e) { console.warn(e) }
+  clearInterval(G.timer);
+  G.timer = setInterval(guardPing, 45000);
+}
+async function guardPing() {
+  if (!S.user) return;
+  try {
+    const r = await api.ping(deviceId(), G.viewing);
+    if (r && r.blocked) forceOut('blockedMsg');
+    else if (r && r.active === false) forceOut('kickedMsg');
+  } catch (e) { console.warn(e) }
+}
+async function forceOut(key) {
+  clearInterval(G.timer); G.claimed = false; G.viewing = null;
+  try { await api.signOut() } catch (e) {}
+  S.user = null; S.profile = null; S.mine = []; S.orders = [];
+  closeViewer();
+  location.hash = '#/login';
+  openModal(`<h2>Tez Kömek</h2><p>${esc(t(key))}</p><button class="btn" data-close>OK</button>`);
+}
+
 async function loadProducts(force) { if (!S.products || force) S.products = await api.products(); return S.products }
 
 /* ============================ Көмекші UI ============================ */
@@ -263,7 +325,7 @@ function renderChrome() {
   $('#authBox').innerHTML = S.user
     ? `<a class="av" href="#/cabinet" title="${esc(S.profile && S.profile.full_name || S.user.email)}">${esc(((S.profile && S.profile.full_name) || S.user.email || '?').trim().charAt(0).toUpperCase())}</a> <button class="btn ghost sm" id="outBtn">${t('logout')}</button>`
     : `<a class="btn sm" href="#/login">${t('login')}</a>`;
-  const ob = $('#outBtn'); if (ob) ob.onclick = async () => { await api.signOut(); S.user = null; S.profile = null; S.mine = []; S.orders = []; renderChrome(); location.hash = '#/' };
+  const ob = $('#outBtn'); if (ob) ob.onclick = async () => { clearInterval(G.timer); G.claimed = false; await api.signOut(); S.user = null; S.profile = null; S.mine = []; S.orders = []; renderChrome(); location.hash = '#/' };
   const bar = $('#demoBar'); bar.hidden = !DEMO; bar.textContent = DEMO ? t('demo') : '';
 }
 $$('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang) } catch (e) {} route() });
@@ -488,8 +550,38 @@ function buy(p) {
   });
 }
 
+
+async function pageView(pid) {
+  if (!S.user) { try { sessionStorage.setItem('after', location.hash) } catch (e) {} location.hash = '#/login'; return }
+  mount(`<div class="empty">…</div>`);
+  const c = await api.content(pid);
+  if (!c || !c.file_path) { toast(t('noContent'), true); location.hash = '#/cabinet'; return }
+  const html = await api.fileText(c.file_path);
+  const p = (await loadProducts()).find(x => String(x.id) === pid) || (S.mine.find(m => m.product_id === pid) || {}).products || {};
+  closeViewer();
+  const who = (S.user.email || '') + ' · ' + new Date().toLocaleDateString();
+  const marks = Array.from({ length: 40 }, () => `<span>${esc(who)}</span>`).join('');
+  document.body.insertAdjacentHTML('beforeend', `<div id="viewer" class="viewer">
+    <div class="vbar"><a class="btn ghost sm" href="#/cabinet">← ${t('toCab')}</a><b>${esc(titleOf(p) || '')}</b><button class="btn sm" id="vfs">⛶ ${t('viewFull')}</button></div>
+    <div class="vstage" id="vstage"><iframe id="vframe" title="" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; autoplay; encrypted-media" allowfullscreen></iframe><div class="wm" aria-hidden="true">${marks}</div></div>
+  </div>`);
+  document.body.style.overflow = 'hidden';
+  $('#vframe').srcdoc = html;
+  $('#vfs').onclick = () => { const s = $('#vstage'); try { document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen().catch(() => {}) } catch (e) {} };
+  G.viewing = pid;
+  api.logOpen(deviceId(), pid).catch(() => {});
+  guardPing();
+}
+
+function closeViewer() {
+  const v = $('#viewer'); if (v) v.remove();
+  G.viewing = null; document.body.style.overflow = '';
+}
 async function openWork(pid) {
   try {
+    const c0 = await api.content(pid);
+    if (c0 && c0.file_path && /\.html?$/i.test(c0.file_path)) { location.hash = '#/view/' + encodeURIComponent(pid); return }
+    api.logOpen(deviceId(), pid).catch(() => {});
     const c = await api.content(pid);
     if (!c || (!c.link_url && !c.file_path)) { toast(t('noContent'), true); return }
     const url = c.link_url || await api.fileUrl(c.file_path);
@@ -530,7 +622,7 @@ function pageLogin(mode) {
 }
 
 async function afterAuth() {
-  await loadMe(); toast(t('welcome'));
+  await loadMe(); G.claimed = false; await guardStart(); toast(t('welcome'));
   let next = null; try { next = sessionStorage.getItem('after'); sessionStorage.removeItem('after') } catch (e) {}
   location.hash = next || '#/cabinet'; route();
 }
@@ -592,9 +684,32 @@ async function pageAdmin(tab) {
   const [reqs, prods, users, ords] = await Promise.all([api.allPurchases(), loadProducts(true), api.users(), api.allOrders()]);
   const pend = reqs.filter(r => r.status === 'pending').length;
   const fresh = ords.filter(o => o.status === 'new').length;
-  const tabs = `<div class="tabs">${[['orders', t('orders') + (fresh ? `<span class="badge">${fresh}</span>` : '')], ['reqs', t('reqs') + (pend ? `<span class="badge">${pend}</span>` : '')], ['works', t('works2')], ['users', t('users')]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="tabs">${[['orders', t('orders') + (fresh ? `<span class="badge">${fresh}</span>` : '')], ['reqs', t('reqs') + (pend ? `<span class="badge">${pend}</span>` : '')], ['works', t('works2')], ['users', t('users')], ['act', t('act')]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
-  if (tab === 'orders') {
+  let A = null;
+  if (tab === 'act') A = await api.activity();
+  if (tab === 'act') {
+    const now = Date.now(), ago = d => d ? new Date(d).toLocaleString() : t('never');
+    const pname = id => { const p = prods.find(x => String(x.id) === String(id)); return p ? titleOf(p) : '' };
+    const uname = id => { const u = A.users.find(x => x.id === id); return u ? (u.full_name || u.email) : '' };
+    const devLabel = (uid, did) => { const d = A.devs.find(x => x.user_id === uid && x.device_id === did); return d ? d.label : '' };
+    body = `<div class="scroll"><table class="t"><thead><tr><th>${t('who')}</th><th>${t('online')}</th><th>${t('nowOpen')}</th><th>${t('devices')}</th><th>${t('opens')}</th><th></th></tr></thead><tbody>
+    ${A.users.map(u => {
+      const s = A.sess.find(x => x.user_id === u.id);
+      const on = s && s.device_id !== 'admin-kick' && now - new Date(s.updated_at).getTime() < 150000;
+      const dv = A.devs.filter(x => x.user_id === u.id);
+      const op = A.evs.filter(x => x.user_id === u.id && x.event === 'open').length;
+      return `<tr><td>${esc(u.full_name || '—')}${u.blocked ? ` <span class="tag no">${t('blockedL')}</span>` : ''}<br><span class="muted">${esc(u.email || '')}</span></td>
+        <td>${on ? `<span class="dot on"></span> ${t('online')}` : `<span class="dot"></span> <span class="muted">${ago(u.last_seen)}</span>`}</td>
+        <td>${on && s.product_id ? esc(pname(s.product_id)) : '—'}</td>
+        <td title="${esc(dv.map(d => d.label).join(', '))}">${dv.length}${dv.length > 2 ? ` <span class="tag no">${t('manyDev')}</span>` : ''}<br><span class="muted" style="font-size:12px">${esc(dv.slice(0, 3).map(d => d.label).join(', '))}</span></td>
+        <td>${op}</td>
+        <td style="white-space:nowrap">${u.is_admin ? '' : `<button class="btn ghost sm" data-kick="${esc(u.id)}">${t('kick')}</button> <button class="btn ${u.blocked ? 'sm' : 'danger sm'}" data-block="${esc(u.id)}" data-v="${u.blocked ? 0 : 1}">${u.blocked ? t('unblock') : t('block')}</button>`}</td></tr>`;
+    }).join('')}
+    </tbody></table></div>
+    <h2 style="margin:34px 0 14px">${t('events')}</h2>
+    <div class="list">${A.evs.slice(0, 60).map(e => `<div class="li" style="padding:10px 14px"><span class="ev ${esc(e.event)}"></span><div class="tx" style="display:block"><b>${esc(uname(e.user_id))}</b> ${esc(t('ev_' + e.event))}${e.product_id ? ` <b>«${esc(pname(e.product_id))}»</b>` : ''}<br><span class="muted" style="font-size:13px">${new Date(e.created_at).toLocaleString()} · ${esc(devLabel(e.user_id, e.device_id) || '')}</span></div></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
+  } else if (tab === 'orders') {
     body = `<div class="scroll"><table class="t"><thead><tr><th>№</th><th>${t('date')}</th><th>${t('client')}</th><th>${t('work')}</th><th>${t('total')}</th><th>${t('status')}</th></tr></thead><tbody>
     ${ords.map(o => { const pr = o.profiles || {}; const wa = (pr.phone || '').replace(/\D/g, ''); return `<tr><td><b>${esc(o.num)}</b></td><td>${new Date(o.created_at).toLocaleString()}</td>
       <td>${esc(pr.full_name || '—')}<br><span class="muted">${esc(pr.email || '')}</span>${wa ? `<br><a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(pr.phone)}</a>` : ''}</td>
@@ -620,6 +735,8 @@ async function pageAdmin(tab) {
   }
   mount(`<div class="sec-h"><h1>${t('admin')}</h1></div>${tabs}${body}`);
   $$('[data-tab]').forEach(b => b.onclick = () => { location.hash = '#/admin/' + b.dataset.tab });
+  $$('[data-block]').forEach(b => b.onclick = async () => { try { await api.setBlocked(b.dataset.block, b.dataset.v === '1'); if (b.dataset.v === '1') await api.kick(b.dataset.block); toast(t('saved')); pageAdmin('act') } catch (e) { fail(e) } });
+  $$('[data-kick]').forEach(b => b.onclick = async () => { try { await api.kick(b.dataset.kick); toast(t('saved')); pageAdmin('act') } catch (e) { fail(e) } });
   $$('[data-ost]').forEach(sel => sel.onchange = async () => { try { await api.setOrderStatus(sel.dataset.ost, sel.value); toast(t('saved')) } catch (e) { fail(e) } });
   $$('[data-ok]').forEach(b => b.onclick = async () => { try { await api.setStatus(b.dataset.ok, 'paid'); toast(t('saved')); pageAdmin('reqs') } catch (e) { fail(e) } });
   $$('[data-no]').forEach(b => b.onclick = async () => { try { await api.setStatus(b.dataset.no, 'rejected'); pageAdmin('reqs') } catch (e) { fail(e) } });
@@ -654,7 +771,7 @@ async function editWork(p) {
     <label>${t('dRu')}<textarea class="input" name="desc_ru">${esc(p.desc_ru || '')}</textarea></label>
     <label>${t('cover')}<input class="input" name="cover" type="file" accept="image/*"></label>
     <label>${t('link')}<input class="input" name="link" type="url" placeholder="https://" value="${esc(c.link_url || '')}"></label>
-    <label>${t('file')}<input class="input" name="file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip">${c.file_path ? `<span class="muted" style="font-size:13px">${esc(c.file_path)}</span>` : ''}</label>
+    <label>${t('file')}<input class="input" name="file" type="file" accept=".html,.htm,.pdf,.ppt,.pptx,.doc,.docx,.zip">${c.file_path ? `<span class="muted" style="font-size:13px">${esc(c.file_path)}</span>` : ''}</label>
     <button class="btn" type="submit">${t('save')}</button>
   </form>`, m => {
     $('#wf', m).onsubmit = async e => {
@@ -744,6 +861,7 @@ function pageDoc(key) {
 
 /* ============================ Маршруттар ============================ */
 async function route() {
+  if (!location.hash.startsWith('#/view/')) closeViewer();
   renderChrome();
   const h = (location.hash || '#/').slice(1).split('/').filter(Boolean);
   try {
@@ -755,6 +873,7 @@ async function route() {
     else if (h[0] === 'cabinet') await pageCabinet();
     else if (h[0] === 'admin') await pageAdmin(h[1]);
     else if (h[0] === 'about' || h[0] === 'privacy') pageDoc(h[0]);
+    else if (h[0] === 'view') { await pageView(decodeURIComponent(h[1] || '')); return }
     else await pageHome();
   } catch (e) { fail(e); mount(`<div class="empty">${t('err')}</div>`) }
   $('#view').focus({ preventScroll: true });
@@ -770,9 +889,9 @@ addEventListener('hashchange', () => { if (!$('#modal').hidden) closeModal(); ro
         $('#npF', c).onsubmit = async e => { e.preventDefault(); try { await api.setPassword(e.target.pw.value); closeModal(); toast(t('saved')) } catch (er) { fail(er) } };
       });
     }
-    if (ev === 'SIGNED_IN' && !S.user) { await loadMe(); route() }
+    if (ev === 'SIGNED_IN' && !S.user) { await loadMe(); await guardStart(); route() }
   });
-  try { await loadMe() } catch (e) { fail(e) }
+  try { await loadMe(); await guardStart() } catch (e) { fail(e) }
   route();
 })();
 }

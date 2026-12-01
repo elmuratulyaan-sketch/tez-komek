@@ -196,3 +196,11 @@ create policy "works read" on storage.objects for select using (
 --
 --   update public.profiles set is_admin = true where email = 'сіздің@email.kz';
 -- =====================================================================
+
+-- =====================================================================
+-- Бір аккаунт — бір құрылғы, белсенділік журналы, бұғаттау
+-- (бұл бөлім Supabase-ке миграция ретінде қолданылған: sessions_activity_blocking)
+-- =====================================================================
+-- profiles.blocked, profiles.last_seen; кестелер: devices, active_session, activity;
+-- функциялар: claim_session(device, label), ping(device, product), log_open(device, product), is_blocked().
+-- Толық мәтіні Supabase → Database → Migrations бөлімінде.
