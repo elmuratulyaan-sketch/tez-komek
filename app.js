@@ -14,7 +14,7 @@ const T = {
     catalog: 'Бағалар', cabinet: 'Кабинет', admin: 'Админ', login: 'Кіру', logout: 'Шығу', register: 'Тіркелу',
     heroT: 'Презентация, реферат, сабақ жоспары — жасап береміз',
     heroP: 'Мұғалімдерге, оқушыларға, студенттерге және магистранттарға сапалы жұмыс. WhatsApp-қа жазасыз, Kaspi арқылы төлейсіз — дайын жұмыс жеке кабинетіңізде ашылады.',
-    toCatalog: 'Бағаларды көру', order: 'Тапсырыс беру', pricesP: 'Тапсырыс WhatsApp арқылы қабылданады. Тақырыбын, мерзімін жазыңыз — бәрін келісеміз.', deal: 'Келісім бойынша', calcQ: 'Неше керек?', promo: 'Промокод', promoOk: 'Промокод қабылданды', promoBad: 'Мұндай промокод жоқ', urgentW: 'Шұғыл', total: 'Барлығы', pfT: 'Жұмыс мысалдары', pfP: 'Біз жасаған жұмыстардан үлгі — ашып көріңіз.', pfOpen: 'Ашып көру', offT: 'Акциялар', promoUse: 'промокод:', act: 'Белсенділік', online: 'Онлайн', lastSeen: 'Соңғы рет', nowOpen: 'Қазір ашық', devices: 'Құрылғылар', opens: 'Ашылымдар', block: 'Бұғаттау', unblock: 'Ашу', kick: 'Шығару', blockedL: 'Бұғатталған', events: 'Соңғы оқиғалар', ev_login: 'кірді', ev_open: 'ашты', ev_kicked: 'шығарылды (басқа құрылғы)', kickedMsg: 'Аккаунтыңызға басқа құрылғыдан кірді. Бір аккаунт бір уақытта тек бір құрылғыда жұмыс істейді. Бұл сіз болмасаңыз, құпиясөзді ауыстырыңыз.', blockedMsg: 'Аккаунтыңыз уақытша бұғатталды. Сұрақ болса, WhatsApp-қа жазыңыз.', viewFull: 'Толық экран', toCab: 'Кабинет', manyDev: 'Көп құрылғы!', never: 'ешқашан', revT: 'Клиенттер пікірлері', revP: 'Нақты клиенттеріміздің пікірлері.', prjT: 'Клиенттер жобалары', prjP: 'Жасаған жұмыстарымыздан үзінділер. Толық нұсқасы тек тапсырыс иесінде.', aboutT: 'Біз туралы', privT: 'Құпиялылық саясаты', consent: 'Тіркелу арқылы сіз келісесіз:', contactsT: 'Байланыс', needLogin: 'Тапсырыс беру үшін аккаунтқа кіріңіз немесе тіркеліңіз', loginHint: 'Тапсырыс беру үшін тіркелу керек — 1 минут', promoFirst: 'Промокод тек алғашқы тапсырысқа жарамды', orders: 'Тапсырыстар', myOrders: 'Менің тапсырыстарым', noOrders: 'Әзірге тапсырыс жоқ.', st_new: 'Жаңа', st_in_work: 'Жұмыста', st_done: 'Дайын', st_cancelled: 'Бас тартылды', orderSent: 'Тапсырыс жіберілді! WhatsApp-та хабарламаны жіберіңіз.', orderNo: 'Тапсырыс', client: 'Клиент', waOrder: 'Сәлеметсіз бе! Жаңа тапсырыс', askWa: 'WhatsApp-қа жазу', waHi: 'Сәлеметсіз бе! Тапсырыс бергім келеді:', start: 'Тіркелу — тегін',
+    toCatalog: 'Бағаларды көру', order: 'Тапсырыс беру', pricesP: 'Тапсырыс WhatsApp арқылы қабылданады. Тақырыбын, мерзімін жазыңыз — бәрін келісеміз.', deal: 'Келісім бойынша', calcQ: 'Неше керек?', promo: 'Промокод', promoOk: 'Промокод қабылданды', promoBad: 'Мұндай промокод жоқ', urgentW: 'Шұғыл', total: 'Барлығы', pfT: 'Жұмыс мысалдары', pfP: 'Біз жасаған жұмыстардан үлгі — ашып көріңіз.', pfOpen: 'Ашып көру', offT: 'Акциялар', promoUse: 'промокод:', act: 'Белсенділік', online: 'Онлайн', lastSeen: 'Соңғы рет', nowOpen: 'Қазір ашық', devices: 'Құрылғылар', opens: 'Ашылымдар', block: 'Бұғаттау', unblock: 'Ашу', kick: 'Шығару', blockedL: 'Бұғатталған', events: 'Соңғы оқиғалар', ev_login: 'кірді', ev_open: 'ашты', ev_kicked: 'шығарылды (басқа құрылғы)', kickedMsg: 'Аккаунтыңызға басқа құрылғыдан кірді. Бір аккаунт бір уақытта тек бір құрылғыда жұмыс істейді. Бұл сіз болмасаңыз, құпиясөзді ауыстырыңыз.', blockedMsg: 'Аккаунтыңыз уақытша бұғатталды. Сұрақ болса, WhatsApp-қа жазыңыз.', viewFull: 'Толық экран', toCab: 'Кабинет', manyDev: 'Көп құрылғы!', never: 'ешқашан', revT: 'Клиенттер пікірлері', revHint: 'Клиенттің скриншотын жүктеңіз немесе пікір мәтінін жазыңыз. Суреттің бұрышына Tez Kömek белгісі өзі қойылады.', revImg: 'Скриншот (міндетті емес)', revName: 'Аты (міндетті емес)', revText: 'Пікір мәтіні (міндетті емес)', revP: 'Нақты клиенттеріміздің пікірлері.', prjT: 'Клиенттер жобалары', prjP: 'Жасаған жұмыстарымыздан үзінділер. Толық нұсқасы тек тапсырыс иесінде.', aboutT: 'Біз туралы', privT: 'Құпиялылық саясаты', consent: 'Тіркелу арқылы сіз келісесіз:', contactsT: 'Байланыс', needLogin: 'Тапсырыс беру үшін аккаунтқа кіріңіз немесе тіркеліңіз', loginHint: 'Тапсырыс беру үшін тіркелу керек — 1 минут', promoFirst: 'Промокод тек алғашқы тапсырысқа жарамды', orders: 'Тапсырыстар', myOrders: 'Менің тапсырыстарым', noOrders: 'Әзірге тапсырыс жоқ.', st_new: 'Жаңа', st_in_work: 'Жұмыста', st_done: 'Дайын', st_cancelled: 'Бас тартылды', orderSent: 'Тапсырыс жіберілді! WhatsApp-та хабарламаны жіберіңіз.', orderNo: 'Тапсырыс', client: 'Клиент', waOrder: 'Сәлеметсіз бе! Жаңа тапсырыс', askWa: 'WhatsApp-қа жазу', waHi: 'Сәлеметсіз бе! Тапсырыс бергім келеді:', start: 'Тіркелу — тегін',
     whoT: 'Сіз кімсіз?', whoP: 'Таңдаңыз — сізге лайықты жұмыс жасауға көмектеседі.', from: 'бастап',
     newT: 'Бағалар', all: 'Толығырақ',
     s1T: 'WhatsApp-қа жазыңыз', s1P: 'Не керек екенін, тақырыбын және мерзімін айтыңыз.',
@@ -47,7 +47,7 @@ const T = {
     catalog: 'Цены', cabinet: 'Кабинет', admin: 'Админ', login: 'Войти', logout: 'Выйти', register: 'Регистрация',
     heroT: 'Презентации, рефераты, планы уроков — сделаем для вас',
     heroP: 'Качественные работы для учителей, школьников, студентов и магистрантов. Пишете в WhatsApp, оплачиваете через Kaspi — готовая работа откроется в личном кабинете.',
-    toCatalog: 'Посмотреть цены', order: 'Заказать', pricesP: 'Заказы принимаем в WhatsApp. Напишите тему и срок — всё обсудим.', deal: 'Договорная', calcQ: 'Сколько нужно?', promo: 'Промокод', promoOk: 'Промокод принят', promoBad: 'Такого промокода нет', urgentW: 'Срочно', total: 'Итого', pfT: 'Примеры работ', pfP: 'Образцы наших работ — откройте и посмотрите.', pfOpen: 'Открыть', offT: 'Акции', promoUse: 'промокод:', act: 'Активность', online: 'Онлайн', lastSeen: 'Был(а)', nowOpen: 'Сейчас открыто', devices: 'Устройства', opens: 'Открытия', block: 'Заблокировать', unblock: 'Разблокировать', kick: 'Выкинуть', blockedL: 'Заблокирован', events: 'Последние события', ev_login: 'вошёл(ла)', ev_open: 'открыл(а)', ev_kicked: 'выкинут(а) (другое устройство)', kickedMsg: 'В ваш аккаунт вошли с другого устройства. Один аккаунт работает только на одном устройстве одновременно. Если это не вы — смените пароль.', blockedMsg: 'Ваш аккаунт временно заблокирован. По вопросам пишите в WhatsApp.', viewFull: 'Полный экран', toCab: 'Кабинет', manyDev: 'Много устройств!', never: 'никогда', revT: 'Отзывы клиентов', revP: 'Настоящие отзывы наших клиентов.', prjT: 'Проекты клиентов', prjP: 'Фрагменты наших работ. Полная версия — только у заказчика.', aboutT: 'О нас', privT: 'Политика конфиденциальности', consent: 'Регистрируясь, вы соглашаетесь с документом:', contactsT: 'Контакты', needLogin: 'Чтобы заказать, войдите или зарегистрируйтесь', loginHint: 'Для заказа нужна регистрация — 1 минута', promoFirst: 'Промокод действует только на первый заказ', orders: 'Заказы', myOrders: 'Мои заказы', noOrders: 'Пока нет заказов.', st_new: 'Новый', st_in_work: 'В работе', st_done: 'Готов', st_cancelled: 'Отменён', orderSent: 'Заказ создан! Отправьте сообщение в WhatsApp.', orderNo: 'Заказ', client: 'Клиент', waOrder: 'Здравствуйте! Новый заказ', askWa: 'Написать в WhatsApp', waHi: 'Здравствуйте! Хочу заказать:', start: 'Регистрация — бесплатно',
+    toCatalog: 'Посмотреть цены', order: 'Заказать', pricesP: 'Заказы принимаем в WhatsApp. Напишите тему и срок — всё обсудим.', deal: 'Договорная', calcQ: 'Сколько нужно?', promo: 'Промокод', promoOk: 'Промокод принят', promoBad: 'Такого промокода нет', urgentW: 'Срочно', total: 'Итого', pfT: 'Примеры работ', pfP: 'Образцы наших работ — откройте и посмотрите.', pfOpen: 'Открыть', offT: 'Акции', promoUse: 'промокод:', act: 'Активность', online: 'Онлайн', lastSeen: 'Был(а)', nowOpen: 'Сейчас открыто', devices: 'Устройства', opens: 'Открытия', block: 'Заблокировать', unblock: 'Разблокировать', kick: 'Выкинуть', blockedL: 'Заблокирован', events: 'Последние события', ev_login: 'вошёл(ла)', ev_open: 'открыл(а)', ev_kicked: 'выкинут(а) (другое устройство)', kickedMsg: 'В ваш аккаунт вошли с другого устройства. Один аккаунт работает только на одном устройстве одновременно. Если это не вы — смените пароль.', blockedMsg: 'Ваш аккаунт временно заблокирован. По вопросам пишите в WhatsApp.', viewFull: 'Полный экран', toCab: 'Кабинет', manyDev: 'Много устройств!', never: 'никогда', revT: 'Отзывы клиентов', revHint: 'Загрузите скриншот клиента или напишите текст отзыва. Знак Tez Kömek в углу поставится автоматически.', revImg: 'Скриншот (необязательно)', revName: 'Имя (необязательно)', revText: 'Текст отзыва (необязательно)', revP: 'Настоящие отзывы наших клиентов.', prjT: 'Проекты клиентов', prjP: 'Фрагменты наших работ. Полная версия — только у заказчика.', aboutT: 'О нас', privT: 'Политика конфиденциальности', consent: 'Регистрируясь, вы соглашаетесь с документом:', contactsT: 'Контакты', needLogin: 'Чтобы заказать, войдите или зарегистрируйтесь', loginHint: 'Для заказа нужна регистрация — 1 минута', promoFirst: 'Промокод действует только на первый заказ', orders: 'Заказы', myOrders: 'Мои заказы', noOrders: 'Пока нет заказов.', st_new: 'Новый', st_in_work: 'В работе', st_done: 'Готов', st_cancelled: 'Отменён', orderSent: 'Заказ создан! Отправьте сообщение в WhatsApp.', orderNo: 'Заказ', client: 'Клиент', waOrder: 'Здравствуйте! Новый заказ', askWa: 'Написать в WhatsApp', waHi: 'Здравствуйте! Хочу заказать:', start: 'Регистрация — бесплатно',
     whoT: 'Кто вы?', whoP: 'Выберите — так мы сделаем работу под ваш уровень.', from: 'от',
     newT: 'Цены', all: 'Подробнее',
     s1T: 'Напишите в WhatsApp', s1P: 'Расскажите, что нужно: тема и срок.',
@@ -134,6 +134,9 @@ const real = {
   async allPurchases() { return raise(await sb.from('purchases').select('*, products(title_kk,title_ru,price), profiles(email,full_name,phone)').order('created_at', { ascending: false })) },
   async setStatus(id, status) { raise(await sb.from('purchases').update({ status }).eq('id', id)) },
   async users() { return raise(await sb.from('profiles').select('*').order('created_at', { ascending: false })) },
+  async reviews() { return raise(await sb.from('reviews').select('*').order('created_at', { ascending: false })) },
+  async addReview(r) { raise(await sb.from('reviews').insert(r)) },
+  async delReview(id) { raise(await sb.from('reviews').delete().eq('id', id)) },
   async grant(uid, pid) { raise(await sb.from('purchases').upsert({ user_id: uid, product_id: pid, status: 'paid' }, { onConflict: 'user_id,product_id' })) },
   async upload(bucket, path, file) { raise(await sb.storage.from(bucket).upload(path, file, { upsert: true })); return bucket === 'covers' ? sb.storage.from(bucket).getPublicUrl(path).data.publicUrl : path },
   async saveProduct(p) {
@@ -183,6 +186,7 @@ const demo = {
   async allPurchases() { return demoDb.purchases.map(p => Object.assign({}, p, { products: demoDb.products.find(x => x.id === p.product_id), profiles: demoDb.users.find(u => u.id === p.user_id) })) },
   async setStatus(id, status) { demoDb.purchases.find(p => p.id === id).status = status },
   async users() { return demoDb.users.slice() },
+  async reviews() { return [] }, async addReview() {}, async delReview() {},
   async grant(uid, pid) { const e = demoDb.purchases.find(p => p.user_id === uid && p.product_id === pid); if (e) e.status = 'paid'; else demoDb.purchases.unshift({ id: 'p' + Date.now(), user_id: uid, product_id: pid, status: 'paid', created_at: new Date().toISOString() }) },
   async upload(bucket, path, file) { return bucket === 'covers' ? URL.createObjectURL(file) : path },
   async saveProduct(p) { if (p.id) { Object.assign(demoDb.products.find(x => x.id === p.id), p); return p.id } const id = 'd' + Date.now(); demoDb.products.unshift(Object.assign({ id, created_at: new Date().toISOString() }, p)); return id },
@@ -416,12 +420,12 @@ async function placeOrder(o) {
 function shots(list, kind) {
   return list.map((r, i) => `<button class="shot rise ${kind}" data-shot="${esc(r.img)}" data-cap="${esc(L(r.cap || r))}" style="--r:${(i % 3 - 1) * 1.2}deg">
       <span class="pin" aria-hidden="true"></span>
-      <img src="${esc(r.img)}" alt="${esc(L(r.cap || r))}" loading="lazy" draggable="false">
+      ${r.img ? `<img src="${esc(r.img)}" alt="${esc(L(r.cap || r))}" loading="lazy" draggable="false">` : ''}${r.text ? `<span class="rtext">“${esc(r.text)}”</span>` : ''}
       ${L(r.cap || r) ? `<span class="cap">${esc(L(r.cap || r))}</span>` : ''}
     </button>`).join('');
 }
 function reviewsSec() {
-  const list = cfg.REVIEWS || [];
+  const list = (S.reviews || []).map(r => ({ img: r.img_url, kk: r.name || '', ru: r.name || '', text: r.text_kk || '' })).concat(cfg.REVIEWS || []);
   if (!list.length) return '';
   return `<section class="rv"><div class="sec-h"><div><h2>${t('revT')}</h2><p class="muted" style="margin:8px 0 0">${t('revP')}</p></div></div>
     <div class="shots rev">${shots(list, 'r')}</div></section>`;
@@ -432,8 +436,9 @@ function projectsSec() {
   return `<section class="rv"><div class="sec-h"><div><h2>${t('prjT')}</h2><p class="muted" style="margin:8px 0 0">${t('prjP')}</p></div></div>
     <div class="shots prj">${shots(list, 'p')}</div></section>`;
 }
+async function loadReviews() { if (S.reviews) return; try { S.reviews = await api.reviews() } catch (e) { S.reviews = [] } }
 function bindShots() {
-  $$('.shot').forEach(b => b.onclick = () => openModal(`<div class="lb"><img src="${esc(b.dataset.shot)}" alt="" draggable="false"><div class="lb-shield"></div></div>${b.dataset.cap ? `<p class="muted" style="margin:12px 0 0">${esc(b.dataset.cap)}</p>` : ''}`, c => c.classList.add('wide')));
+  $$('.shot').forEach(b => b.onclick = () => b.dataset.shot && openModal(`<div class="lb"><img src="${esc(b.dataset.shot)}" alt="" draggable="false"><div class="lb-shield"></div></div>${b.dataset.cap ? `<p class="muted" style="margin:12px 0 0">${esc(b.dataset.cap)}</p>` : ''}`, c => c.classList.add('wide')));
 }
 document.addEventListener('contextmenu', e => { if (e.target.closest('.shot, .lb')) e.preventDefault() });
 
@@ -457,6 +462,7 @@ function portfolio() {
 }
 
 async function pageHome() {
+  await loadReviews();
   const sel = S.filter.level;
   const three = (cfg.PRICES || []).slice(0, 3).map((g, i) => {
     const k = KINDS[i] || KINDS[3], nums = (g.rows || []).map(r => r.price).filter(n => typeof n === 'number');
@@ -482,8 +488,6 @@ async function pageHome() {
   </section>
   ${reviewsSec()}
   ${offers()}
-  ${projectsSec()}
-  ${portfolio()}
   <section class="steps">
     ${[['user', 's1'], ['cart', 's2'], ['open', 's3']].map(([ic, k]) => `<div class="step rise"><div class="ic">${icon(ic)}</div><h3>${t(k + 'T')}</h3><p>${t(k + 'P')}</p></div>`).join('')}
   </section>`);
@@ -496,14 +500,14 @@ async function pageHome() {
 }
 
 async function pagePrices() {
+  await loadReviews();
   mount(`
   <div class="sec-h"><div><h1>${t('catalog')}</h1><p class="muted" style="margin:10px 0 0;max-width:60ch">${t('pricesP')}</p></div>
   <a class="btn" href="${esc(waLink(t('waHi')))}" target="_blank" rel="noopener">${t('askWa')}</a></div>
   ${priceBlocks()}
   ${offers()}
   ${reviewsSec()}
-  ${projectsSec()}
-  ${portfolio()}`);
+`);
   bindCalc(); bindShots();
 }
 
@@ -559,11 +563,9 @@ async function pageView(pid) {
   const html = await api.fileText(c.file_path);
   const p = (await loadProducts()).find(x => String(x.id) === pid) || (S.mine.find(m => m.product_id === pid) || {}).products || {};
   closeViewer();
-  const who = (S.user.email || '') + ' · ' + new Date().toLocaleDateString();
-  const marks = Array.from({ length: 40 }, () => `<span>${esc(who)}</span>`).join('');
   document.body.insertAdjacentHTML('beforeend', `<div id="viewer" class="viewer">
     <div class="vbar"><a class="btn ghost sm" href="#/cabinet">← ${t('toCab')}</a><b>${esc(titleOf(p) || '')}</b><button class="btn sm" id="vfs">⛶ ${t('viewFull')}</button></div>
-    <div class="vstage" id="vstage"><iframe id="vframe" title="" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; autoplay; encrypted-media" allowfullscreen></iframe><div class="wm" aria-hidden="true">${marks}</div></div>
+    <div class="vstage" id="vstage"><iframe id="vframe" title="" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; autoplay; encrypted-media" allowfullscreen></iframe><div class="wm" aria-hidden="true"><img src="brand/mark.svg" alt=""><span>Tez Kömek</span></div></div>
   </div>`);
   document.body.style.overflow = 'hidden';
   $('#vframe').srcdoc = html;
@@ -678,16 +680,33 @@ async function pageCabinet() {
 }
 
 /* ============================ Админ панель ============================ */
+async function markReview(file) {
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file) });
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+  const w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+  g.drawImage(img, 0, 0, w, h);
+  const fs = Math.max(14, Math.round(w * 0.035)), pad = Math.round(fs * 0.6);
+  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'brand/mark.svg' });
+  g.font = `700 ${fs}px Inter, sans-serif`; const tw = g.measureText('Tez Kömek').width, ls = logo ? fs * 1.3 : 0;
+  const bw = tw + ls + pad * (logo ? 3 : 2), bh = fs * 1.3 + pad, x = w - bw - pad, y = h - bh - pad;
+  g.globalAlpha = .82; g.fillStyle = '#fff'; g.beginPath(); g.roundRect ? g.roundRect(x, y, bw, bh, bh / 2) : g.rect(x, y, bw, bh); g.fill();
+  g.globalAlpha = 1; if (logo) g.drawImage(logo, x + pad, y + (bh - ls) / 2, ls, ls);
+  g.fillStyle = '#0b1f3a'; g.textBaseline = 'middle'; g.fillText('Tez Kömek', x + pad + (logo ? ls + pad : 0), y + bh / 2 + 1);
+  return await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88));
+}
+
 async function pageAdmin(tab) {
   if (!S.profile || !S.profile.is_admin) { location.hash = '#/'; return }
   tab = tab || 'orders';
   const [reqs, prods, users, ords] = await Promise.all([api.allPurchases(), loadProducts(true), api.users(), api.allOrders()]);
   const pend = reqs.filter(r => r.status === 'pending').length;
   const fresh = ords.filter(o => o.status === 'new').length;
-  const tabs = `<div class="tabs">${[['orders', t('orders') + (fresh ? `<span class="badge">${fresh}</span>` : '')], ['reqs', t('reqs') + (pend ? `<span class="badge">${pend}</span>` : '')], ['works', t('works2')], ['users', t('users')], ['act', t('act')]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="tabs">${[['orders', t('orders') + (fresh ? `<span class="badge">${fresh}</span>` : '')], ['reqs', t('reqs') + (pend ? `<span class="badge">${pend}</span>` : '')], ['works', t('works2')], ['users', t('users')], ['revs', t('revT')], ['act', t('act')]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   let A = null;
   if (tab === 'act') A = await api.activity();
+  let R = []; if (tab === 'revs') R = await api.reviews();
   if (tab === 'act') {
     const now = Date.now(), ago = d => d ? new Date(d).toLocaleString() : t('never');
     const pname = id => { const p = prods.find(x => String(x.id) === String(id)); return p ? titleOf(p) : '' };
@@ -709,6 +728,16 @@ async function pageAdmin(tab) {
     </tbody></table></div>
     <h2 style="margin:34px 0 14px">${t('events')}</h2>
     <div class="list">${A.evs.slice(0, 60).map(e => `<div class="li" style="padding:10px 14px"><span class="ev ${esc(e.event)}"></span><div class="tx" style="display:block"><b>${esc(uname(e.user_id))}</b> ${esc(t('ev_' + e.event))}${e.product_id ? ` <b>«${esc(pname(e.product_id))}»</b>` : ''}<br><span class="muted" style="font-size:13px">${new Date(e.created_at).toLocaleString()} · ${esc(devLabel(e.user_id, e.device_id) || '')}</span></div></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
+  } else if (tab === 'revs') {
+    body = `<div class="sec-h"><p class="muted" style="margin:0;max-width:60ch">${t('revHint')}</p></div>
+    <form class="form" id="rvf" style="max-width:520px;margin-bottom:26px">
+      <label>${t('revImg')}<input class="input" name="img" type="file" accept="image/*"></label>
+      <label>${t('revName')}<input class="input" name="name" maxlength="60"></label>
+      <label>${t('revText')}<textarea class="input" name="text" maxlength="400"></textarea></label>
+      <button class="btn sun" type="submit">+ ${t('add')}</button>
+    </form>
+    <div class="list">${R.map(r => `<div class="li"><div class="th">${r.img_url ? `<img src="${esc(r.img_url)}" alt="">` : ''}</div><div class="tx"><b>${esc(r.name || '—')}</b><span class="muted" style="font-size:14px">${esc(r.text_kk || '')}</span></div>
+      <div class="ac"><button class="btn danger sm" data-rdel="${esc(r.id)}">${t('del')}</button></div></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
   } else if (tab === 'orders') {
     body = `<div class="scroll"><table class="t"><thead><tr><th>№</th><th>${t('date')}</th><th>${t('client')}</th><th>${t('work')}</th><th>${t('total')}</th><th>${t('status')}</th></tr></thead><tbody>
     ${ords.map(o => { const pr = o.profiles || {}; const wa = (pr.phone || '').replace(/\D/g, ''); return `<tr><td><b>${esc(o.num)}</b></td><td>${new Date(o.created_at).toLocaleString()}</td>
@@ -745,6 +774,18 @@ async function pageAdmin(tab) {
     try { await api.grant(b.dataset.grant, pid); toast(t('saved')); pageAdmin('users') } catch (e) { fail(e) }
   });
   const aw = $('#addW'); if (aw) aw.onclick = () => editWork(null);
+  const rvf = $('#rvf'); if (rvf) rvf.onsubmit = async e => {
+    e.preventDefault(); const f = e.target, btn = $('button[type=submit]', f);
+    const file = f.img.files[0], name = f.name.value.trim(), text = f.text.value.trim();
+    if (!file && !text) return; btn.disabled = true;
+    try {
+      let img_url = null;
+      if (file) img_url = await api.upload('covers', `reviews/${Date.now()}.jpg`, await markReview(file));
+      await api.addReview({ img_url, name: name || null, text_kk: text || null });
+      S.reviews = null; toast(t('saved')); pageAdmin('revs');
+    } catch (er) { btn.disabled = false; fail(er) }
+  };
+  $$('[data-rdel]').forEach(b => b.onclick = async () => { try { await api.delReview(b.dataset.rdel); S.reviews = null; pageAdmin('revs') } catch (e) { fail(e) } });
   $$('[data-edit]').forEach(b => b.onclick = () => editWork(prods.find(p => String(p.id) === b.dataset.edit)));
   $$('[data-del]').forEach(b => b.onclick = () => openModal(`<h2>${t('confirmDel')}</h2><div class="cta" style="display:flex;gap:10px;margin-top:18px"><button class="btn danger" id="yes">${t('del')}</button><button class="btn ghost" data-close>${t('back')}</button></div>`, c => {
     $('#yes', c).onclick = async () => { try { await api.deleteProduct(b.dataset.del); closeModal(); S.products = null; pageAdmin('works') } catch (e) { fail(e) } };

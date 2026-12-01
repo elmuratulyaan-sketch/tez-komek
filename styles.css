@@ -317,8 +317,10 @@ body{background-color:var(--paper)}
 .vbar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
 .vstage{position:relative;flex:1;background:#000}
 .vstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.wm{position:absolute;inset:-20%;pointer-events:none;display:flex;flex-wrap:wrap;gap:60px 120px;align-content:center;justify-content:center;transform:rotate(-24deg);opacity:.13;overflow:hidden}
-.wm span{font:700 18px Inter,sans-serif;color:#fff;text-shadow:0 0 2px #000;white-space:nowrap}
+.wm{position:absolute;right:14px;bottom:14px;pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:99px;background:rgba(255,255,255,.78);box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:.85;z-index:2}
+.wm img{width:20px;height:20px;display:block}
+.wm span{font:700 13px Inter,sans-serif;color:#0b1f3a;white-space:nowrap}
+.shot .rtext{display:block;padding:8px 6px 2px;font:500 16px/1.45 Inter,sans-serif;color:var(--ink,#102033);white-space:normal}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c6d2dc;margin-inline-end:6px}
 .dot.on{background:#1f9d6b;box-shadow:0 0 0 4px rgba(31,157,107,.18);animation:pulse2 1.6s infinite}
 @keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(31,157,107,0)}}
